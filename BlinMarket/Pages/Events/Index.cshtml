@@ -19,7 +19,7 @@
     @if (Model.IsAdmin)
     {
         <div class="admin-controls">
-            <a asp-page="/Events/Create" class="btn btn-primary">Create New Event</a>
+            <a asp-page="/events/create" class="btn btn-primary">Create New Event</a>
         </div>
     }
 
@@ -49,8 +49,8 @@
             @if (Model.IsAdmin)
             {
                 <div class="event__block-admin-controls">
-                    <a asp-page="/Events/Edit" asp-route-id="@e.Id" class="btn btn-warning btn-sm">Edit</a>
-                    <a asp-page="/Events/Delete" asp-route-id="@e.Id" class="btn btn-danger btn-sm">Delete</a>
+                    <a asp-page="/events/edit" asp-route-id="@e.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-page="/events/delete" asp-route-id="@e.Id" class="btn btn-danger btn-sm">Delete</a>
                 </div>
             }
         </div>

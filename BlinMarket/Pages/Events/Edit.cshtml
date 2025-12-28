@@ -1,19 +1,41 @@
-@page
+@page "{id?}"
 @model BlinMarket.Pages.Events.Edit
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 
 @{
-    Layout = null;
+    ViewData["Title"] = "Edit Event";
+    Layout = "Shared/_Layout";
 }
 
-<!DOCTYPE html>
+<h1>Edit Event</h1>
 
-<html>
-<head>
-    <title></title>
-</head>
-<body>
-<div>
-    
-</div>
-</body>
-</html>
+<form method="post">
+    <input asp-for="Event.Id" type="hidden"/>
+
+    <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+    <div class="form-group">
+        <label asp-for="Event.Title"></label>
+        <input asp-for="Event.Title" class="form-control"/>
+        <span asp-validation-for="Event.Title" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Event.Date"></label>
+        <input asp-for="Event.Date" type="date" class="form-control"/>
+        <span asp-validation-for="Event.Date" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Event.Description"></label>
+        <textarea asp-for="Event.Description" class="form-control"></textarea>
+        <span asp-validation-for="Event.Description" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="button-bordered">Save</button>
+    <a asp-page="index" class="button-bordered">Back to events</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial"/>
+}

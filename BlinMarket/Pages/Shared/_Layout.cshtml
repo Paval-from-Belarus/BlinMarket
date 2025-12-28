@@ -9,7 +9,7 @@
 <body>
 <header>
     <nav class="navbar">
-        <div class="navbar__title" onclick="changePage('news')">
+        <div class="navbar__title" onclick="changePage('/')">
             <div class="navbar__title-logo">
                 <img src="~/images/nav-links/mascot.png" alt="Pet OS logo"/>
             </div>
@@ -19,16 +19,16 @@
         </div>
         <div class="navbar__links-wrapper">
             <menu class="navbar__links">
-                <button class="navbar__link" asp-page="events/index">
+                <button class="navbar__link" onclick="changePage('/events')">
                     <img src="~/images/nav-links/megaphone.png" alt="megaphone" class="navbar__link-icon"/>
                     <div class="navbar__link-text">
                         Announcements
                     </div>
                 </button>
-                <button class="navbar__link" onclick="changePage('login')">
+                <button class="navbar__link" onclick="changePage('/login')">
                     <img src="~/images/nav-links/download.png" alt="login" class="navbar__link-icon"/>
                     <div class="navbar__link-text">
-                        Download
+                        Login
                     </div>
                 </button>
             </menu>
@@ -45,17 +45,17 @@
     <ul class="footer-links">
         <li>
             <a href="https://www.github.com">
-                <img src="./img/footer-links/github.png" class="footer-link"/>
+                <img src="~/images/footer-links/github.png" class="footer-link"/>
             </a>
         </li>
         <li>
             <a href="https://www.t.me">
-                <img src="./img/footer-links/telegram.png" class="footer-link"/>
+                <img src="~/images/footer-links/telegram.png" class="footer-link"/>
             </a>
         </li>
         <li>
             <a href="https://www.twitter.com">
-                <img src="./img/footer-links/twitter.png" class="footer-link"/>
+                <img src="~/images/footer-links/twitter.png" class="footer-link"/>
             </a>
         </li>
     </ul>

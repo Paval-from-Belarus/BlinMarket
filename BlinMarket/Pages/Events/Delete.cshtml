@@ -1,19 +1,30 @@
-@page
+@page "{id?}"
 @model BlinMarket.Pages.Events.Delete
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 
 @{
-    Layout = null;
+    ViewData["Title"] = "Delete Event";
+    Layout = "Shared/_Layout";
 }
 
-<!DOCTYPE html>
+<h1>Delete Event</h1>
 
-<html>
-<head>
-    <title></title>
-</head>
-<body>
-<div>
-    
-</div>
-</body>
-</html>
+@if (Model.Event == null)
+{
+    <p>Event not found.</p>
+}
+else
+{
+    <div class="card">
+        <div class="card-body">
+            <h3>@Model.Event.Title</h3>
+            <p><strong>Date:</strong> @Model.Event.Date.ToShortDateString()</p>
+            <p>@Model.Event.Description</p>
+
+            <form method="post" asp-route-id="@Model.Event.Id">
+                <button type="submit" class="btn btn-danger">Delete</button>
+                <a asp-page="index" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+}
