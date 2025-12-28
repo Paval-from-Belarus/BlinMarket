@@ -1,0 +1,6 @@
+@blin_market_HostAddress = http://localhost:8080
+
+GET {{blin_market_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

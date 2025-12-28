@@ -1,0 +1,28 @@
+@page
+@model BlinMarket.Pages.Items.IndexModel
+
+@{
+    ViewData["Title"] = "Items List";
+}
+
+<h1>Items List</h1>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Created At</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Items)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Description</td>
+            <td>@item.CreatedAt.ToShortDateString()</td>
+        </tr>
+    }
+    </tbody>
+</table>
