@@ -3,13 +3,20 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BlinMarket.Models;
 
-[Table("years")]
+[Table("events")]
 public class Event
 {
     public long Id { get; set; }
-    [Required] public string Title { get; set; }
-    [Required] public DateTime Date { get; set; }
-    [Required] public string Description { get; set; }
 
-    public ICollection<Project> Projects { get; set; }
+    [Required]
+    [StringLength(200, MinimumLength = 3)]
+    public string Title { get; set; } = string.Empty;
+
+    [Required] public DateTime Date { get; set; }
+
+    [Required]
+    [StringLength(2000, MinimumLength = 5)]
+    public string Description { get; set; } = string.Empty;
+
+    public ICollection<Project> Projects { get; set; } = new List<Project>();
 }

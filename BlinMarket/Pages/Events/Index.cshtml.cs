@@ -8,6 +8,7 @@ namespace BlinMarket.Pages.Events;
 
 public class Index(AppDbContext ctx) : PageModel
 {
+    public bool IsAdmin => true;
     public IList<Event> Events { get; set; } = [];
 
     public async Task OnGetAsync()

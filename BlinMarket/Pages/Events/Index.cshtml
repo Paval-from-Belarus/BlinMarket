@@ -9,38 +9,50 @@
 
 
 <section class="events-section">
-    <table>
-        <tbody>
-        @foreach (var e in Model.Events)
-        {
-            <tr class="news__article">
-                <th>
-                    <div class="info-block__date">
-                        <div class="date-number">@e.Date.Day</div>
-                        <div class="date-month">@e.Date.Month</div>
-                    </div>
-                </th>
-                <td>
-                    <button class="info-block common-block" onclick="changePage()">
-                        <div class="info-block__icon">
-                            <img src="img/title_icon.png">
-                        </div>
-                        <div class="info-block__legend">
-                            <div class="info-block__legend-title">
-                                @e.Title
-                            </div>
-                            <div class="info-block__legend-text">
-                                @e.Description
-                            </div>
-                            <div class="info-block__legend-tips">
-                                <p>Press to read more</p>
-                            </div>
-                        </div>
-                    </button>
-                </td>
-            </tr>
-        }
+    @if (!Model.Events.Any())
+    {
+        <div class="no-events-message">
+            <p>No events available at the moment. Please check back later!</p>
+        </div>
+    }
 
-        </tbody>
-    </table>
+    @if (Model.IsAdmin)
+    {
+        <div class="admin-controls">
+            <a asp-page="/Events/Create" class="btn btn-primary">Create New Event</a>
+        </div>
+    }
+
+    @foreach (var e in Model.Events)
+    {
+        <div class="event__block">
+            <div class="event__block-date">
+                <div class="date-number">@e.Date.Day</div>
+                <div class="date-month">@e.Date.ToString("MMMM")</div>
+            </div>
+
+            <div class="event__block-body common-block">
+                <div class="event__block-info info-block">
+                    <div class="event__block-title">
+                        @e.Title
+                    </div>
+                    <div class="event__block-description">
+                        @e.Description
+                    </div>
+                </div>
+
+                <div class="event__block-readmore">
+                    <p>Press to read more</p>
+                </div>
+            </div>
+           
+            @if (Model.IsAdmin)
+            {
+                <div class="event__block-admin-controls">
+                    <a asp-page="/Events/Edit" asp-route-id="@e.Id" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-page="/Events/Delete" asp-route-id="@e.Id" class="btn btn-danger btn-sm">Delete</a>
+                </div>
+            }
+        </div>
+    }
 </section>

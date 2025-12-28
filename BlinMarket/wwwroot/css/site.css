@@ -2,26 +2,30 @@ html {
     background-color: #15171e;
     color: antiquewhite;
 }
-body{
+
+body {
     min-height: 100vh;
-    margin:0;
+    margin: 0;
     display: flex;
     flex-direction: column;
 }
 
-:root{
-    --dark-page-color:#2f3031;
-    --block-hover-color:#2f3031;
-    --msg-color:#191d39;
+:root {
+    --dark-page-color: #2f3031;
+    --block-hover-color: #2f3031;
+    --msg-color: #191d39;
 }
+
 .navbar {
-    display:flex;
+    display: flex;
     justify-content: start;
     align-items: center;
 }
+
 .navbar__title:hover {
     cursor: pointer;
 }
+
 .navbar__title {
     display: flex;
     justify-content: start;
@@ -29,17 +33,20 @@ body{
     max-width: 20%;
     padding-left: 10%;
 }
+
 .navbar__title-logo img {
     height: 10rem;
     width: 10rem;
 }
+
 .navbar__title-text {
-    color:goldenrod;
+    color: goldenrod;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     font-size: 3rem;
     font-weight: 500;
     text-align: center;
 }
+
 .navbar__links-wrapper {
     flex-grow: 1;
     display: flex;
@@ -47,15 +54,18 @@ body{
     justify-content: end;
     padding-right: 10%;
 }
+
 .navbar__links {
     display: flex;
     justify-content: start;
     list-style: none;
     column-gap: 10%;
 }
+
 .navbar__link:hover {
-    background-color:#2f3031;
+    background-color: #2f3031;
 }
+
 .navbar__link {
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     font-size: x-large;
@@ -73,57 +83,67 @@ body{
 .navbar__link-icon {
     width: 3rem;
     height: 3rem;
-    filter:invert(60%);
+    filter: invert(60%);
 }
+
 .common__title {
-    color:#dd0000;
+    color: #dd0000;
     text-align: center;
     font-weight: 700;
-    font-size:xx-large;
+    font-size: xx-large;
     margin-left: 12rem;
 }
+
 .common__plain {
     color: antiquewhite;
 }
+
 .common-block {
-    background-color:#23252b;
+    background-color: #23252b;
     border: 0px;
 }
+
 .common-message {
     text-align: center;
     font-style: italic;
 }
+
 .message__title {
     font-size: xx-large;
     font-style: italic;
     color: red;
-    padding-top:2rem;
+    padding-top: 2rem;
 }
+
 .message__plain {
-    color:coral;
-    font-size:x-large;
+    color: coral;
+    font-size: x-large;
     padding-top: 2rem;
     padding-bottom: 5rem;
 }
+
 .common-block:hover {
     cursor: pointer;
-    background-color:#2f3031;
+    background-color: #2f3031;
 }
+
 .common-table {
-    font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
     font-size: large;
     background-color: #202020;
     border-style: groove;
     border-color: #eea803;
     text-align: left;
 }
+
 .common-table__title {
-    color:goldenrod;
+    color: goldenrod;
     font-size: medium;
     font-weight: 600;
     font-style: italic;
     padding: 5% 10% 4% 10%;
 }
+
 .common-table__body {
     padding: 0% 5% 5% 5%;
 }
@@ -137,64 +157,76 @@ body{
     text-align: center;
     font-size: large;
     font-weight: 700;
-    color:goldenrod;
+    color: goldenrod;
 }
+
 .button-chosen {
 
 }
+
 .button-bordered:hover {
     background-color: #670b0b;
-    border-color:#ed6562;
+    border-color: #ed6562;
 }
+
 footer {
     text-align: center;
     margin-top: auto;
 }
+
 .footer-links {
     display: flex;
-    gap:40px;
+    gap: 40px;
     list-style: none;
     justify-content: center;
 }
+
 .footer-link:hover {
-    filter:invert(70%);
+    filter: invert(70%);
 }
+
 .footer-link {
     width: 16px;
     height: 16px;
-    filter:invert(90%);
+    filter: invert(90%);
 }
 
-.common-button:hover{
-    border-color:#dacebd;
+.common-button:hover {
+    border-color: #dacebd;
 }
+
 .common-button {
     font-size: larger;
     border-style: double;
-    border-color:transparent;
+    border-color: transparent;
 }
+
 .search-bar__title {
-    color:goldenrod;
-    font-style:italic;
+    color: goldenrod;
+    font-style: italic;
     font-size: x-large;
 }
-.search-bar__bar:focus{
+
+.search-bar__bar:focus {
     border: solid rgb(231, 184, 65);
 }
+
 .search-bar__bar {
-    font-size:x-large;
+    font-size: x-large;
     background-color: #202327;
     border-style: none;
     border: solid rgb(135, 99, 7);
     border-radius: 0.3rem;
     height: 3rem;
-    color:goldenrod;
+    color: goldenrod;
 }
+
 .hidden-item {
     display: none;
 }
+
 .select-switch__group {
-    padding-top:2%;
+    padding-top: 2%;
     display: flex;
     column-gap: 1%;
     flex-direction: row;
@@ -202,23 +234,115 @@ footer {
     align-items: center;
     text-align: start;
 }
+
 .select-switch__middles {
     display: flex;
     justify-content: center;
     flex-direction: row;
     column-gap: 5%;
 }
+
 .select-switch__group-item {
     min-width: 2rem;
 }
+
 .button-green {
     background-color: rgb(39, 177, 39);
-    color:#dde5f2;
+    color: #dde5f2;
 }
+
 .button-blue {
     font-size: larger;
     border-style: double;
-    border-color:transparent;
+    border-color: transparent;
     background-color: #0074e0;
     color: #dde5f2;
+}
+
+.event__block {
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: row;
+}
+
+.event__block-title {
+    font-size: x-large;
+    font-weight: 700;
+    color: gold;
+    text-align: center;
+}
+
+.event__block-date {
+    width: 5%;
+    font-size: medium;
+    font-style: italic;
+    color: #cccccc;
+}
+
+.event__block-body {
+    width: 95%;
+
+}
+
+.events-section {
+    margin: auto;
+    border-collapse: collapse;
+    padding-bottom: 3rem;
+}
+
+.event__block-info {
+    padding: 2rem;
+    font-size: large;
+    color: #dddddd;
+    text-align: start;
+}
+
+.event__block-description {
+    font-size: large;
+    color: #eeeeee;
+}
+
+.event__block-readmore {
+    font-size: large;
+    font-weight: 600;
+    color: #00aaff;
+    cursor: pointer;
+    text-align: center;
+}
+
+.event__block-readmore:hover {
+    text-decoration: underline;
+    font-style: oblique;
+}
+
+.date-number {
+    font-size: xx-large;
+    font-style: italic;
+    color: orange;
+}
+
+.date-month {
+    color: #2ea119;
+    font-style: normal;
+    font-size: large;
+    font-weight: 700;
+}
+
+.event__block-date {
+    text-align: center;
+    align-content: center;
+}
+
+@media screen and (min-width: 900px) {
+    .event__block-date {
+        padding-right: 2rem;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .event__block-date {
+        padding-right: 1rem;
+    }
 }

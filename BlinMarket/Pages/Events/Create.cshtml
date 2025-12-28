@@ -1,0 +1,39 @@
+@page
+@model BlinMarket.Pages.Events.Create
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "New Event";
+    Layout = "Shared/_Layout";
+}
+
+<h1>Create New Event</h1>
+
+<form method="post">
+    <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+    <div class="form-group">
+        <label asp-for="Event.Title"></label>
+        <input asp-for="Event.Title" class="form-control" />
+        <span asp-validation-for="Event.Title" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Event.Date"></label>
+        <input asp-for="Event.Date" type="date" class="form-control" />
+        <span asp-validation-for="Event.Date" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Event.Description"></label>
+        <textarea asp-for="Event.Description" class="form-control"></textarea>
+        <span asp-validation-for="Event.Description" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-page="Index" class="btn btn-secondary">Back to events</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
