@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - Blin Market</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <div class="navbar__title" onclick="changePage('news')">
+            <div class="navbar__title-logo">
+                <img src="~/images/nav-links/mascot.png" alt="Pet OS logo"/>
+            </div>
+            <div class="navbar__title-text">
+                <p>Pet OS</p>
+            </div>
+        </div>
+        <div class="navbar__links-wrapper">
+            <menu class="navbar__links">
+                <button class="navbar__link" asp-page="events/index">
+                    <img src="~/images/nav-links/megaphone.png" alt="megaphone" class="navbar__link-icon"/>
+                    <div class="navbar__link-text">
+                        Announcements
+                    </div>
+                </button>
+                <button class="navbar__link" onclick="changePage('login')">
+                    <img src="~/images/nav-links/download.png" alt="login" class="navbar__link-icon"/>
+                    <div class="navbar__link-text">
+                        Download
+                    </div>
+                </button>
+            </menu>
+        </div>
+    </nav>
+</header>
+<div class="container">
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+</div>
+
+<footer>
+    <ul class="footer-links">
+        <li>
+            <a href="https://www.github.com">
+                <img src="./img/footer-links/github.png" class="footer-link"/>
+            </a>
+        </li>
+        <li>
+            <a href="https://www.t.me">
+                <img src="./img/footer-links/telegram.png" class="footer-link"/>
+            </a>
+        </li>
+        <li>
+            <a href="https://www.twitter.com">
+                <img src="./img/footer-links/twitter.png" class="footer-link"/>
+            </a>
+        </li>
+    </ul>
+    <div class="footer__project-info">
+        <p>
+            PetOS project is driven by single person. This site belongs to him. Some mistakes, probably, exist.
+        </p>
+    </div>
+    <div class="footer__team-info">
+        <p>
+            © 2023 Paval-from-Belarus. PetOS Software Foundation.
+        </p>
+    </div>
+</footer>
+
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

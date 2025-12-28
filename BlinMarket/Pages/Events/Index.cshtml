@@ -1,0 +1,46 @@
+@page
+@model BlinMarket.Pages.Events.Index
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Events";
+    Layout = "Shared/_Layout";
+}
+
+
+<section class="events-section">
+    <table>
+        <tbody>
+        @foreach (var e in Model.Events)
+        {
+            <tr class="news__article">
+                <th>
+                    <div class="info-block__date">
+                        <div class="date-number">@e.Date.Day</div>
+                        <div class="date-month">@e.Date.Month</div>
+                    </div>
+                </th>
+                <td>
+                    <button class="info-block common-block" onclick="changePage()">
+                        <div class="info-block__icon">
+                            <img src="img/title_icon.png">
+                        </div>
+                        <div class="info-block__legend">
+                            <div class="info-block__legend-title">
+                                @e.Title
+                            </div>
+                            <div class="info-block__legend-text">
+                                @e.Description
+                            </div>
+                            <div class="info-block__legend-tips">
+                                <p>Press to read more</p>
+                            </div>
+                        </div>
+                    </button>
+                </td>
+            </tr>
+        }
+
+        </tbody>
+    </table>
+</section>

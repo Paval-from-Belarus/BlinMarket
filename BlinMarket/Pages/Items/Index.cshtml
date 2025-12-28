@@ -4,6 +4,7 @@
 
 @{
     ViewData["Title"] = "Items List";
+    Layout = "Shared/_Layout";
 }
 
 <h1>Items List</h1>
@@ -27,7 +28,7 @@
             <td>
                 <a asp-page="/items/edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
                 <a asp-page="/items/delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
-            </td> 
+            </td>
         </tr>
     }
     </tbody>

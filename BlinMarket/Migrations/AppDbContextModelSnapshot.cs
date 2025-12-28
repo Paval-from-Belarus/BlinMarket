@@ -22,7 +22,7 @@ namespace BlinMarket.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("blin_market.Models.Author", b =>
+            modelBuilder.Entity("BlinMarket.Models.Author", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -42,7 +42,31 @@ namespace BlinMarket.Migrations
                     b.ToTable("authors");
                 });
 
-            modelBuilder.Entity("blin_market.Models.Item", b =>
+            modelBuilder.Entity("BlinMarket.Models.Event", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("years");
+                });
+
+            modelBuilder.Entity("BlinMarket.Models.Item", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -55,18 +79,20 @@ namespace BlinMarket.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.HasKey("Id");
 
                     b.ToTable("items");
                 });
 
-            modelBuilder.Entity("blin_market.Models.Project", b =>
+            modelBuilder.Entity("BlinMarket.Models.Project", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -74,45 +100,28 @@ namespace BlinMarket.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
+                    b.Property<long?>("EventId")
+                        .HasColumnType("bigint");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<long?>("YearId")
-                        .HasColumnType("bigint");
-
                     b.HasKey("Id");
 
-                    b.HasIndex("YearId");
+                    b.HasIndex("EventId");
 
                     b.ToTable("projects");
                 });
 
-            modelBuilder.Entity("blin_market.Models.Year", b =>
+            modelBuilder.Entity("BlinMarket.Models.Project", b =>
                 {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("years");
-                });
-
-            modelBuilder.Entity("blin_market.Models.Project", b =>
-                {
-                    b.HasOne("blin_market.Models.Year", null)
+                    b.HasOne("BlinMarket.Models.Event", null)
                         .WithMany("Projects")
-                        .HasForeignKey("YearId");
+                        .HasForeignKey("EventId");
                 });
 
-            modelBuilder.Entity("blin_market.Models.Year", b =>
+            modelBuilder.Entity("BlinMarket.Models.Event", b =>
                 {
                     b.Navigation("Projects");
                 });
