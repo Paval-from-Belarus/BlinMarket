@@ -1,18 +1,20 @@
 @page
-@model BlinMarket.Pages.Items.IndexModel
+@model BlinMarket.Pages.Items.Index
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
 
 @{
     ViewData["Title"] = "Items List";
 }
 
 <h1>Items List</h1>
-
+<a asp-page="/items/create" class="btn btn-success">Add New Item</a>
 <table class="table">
     <thead>
     <tr>
         <th>Name</th>
         <th>Description</th>
         <th>Created At</th>
+        <th>Actions</th>
     </tr>
     </thead>
     <tbody>
@@ -22,6 +24,10 @@
             <td>@item.Name</td>
             <td>@item.Description</td>
             <td>@item.CreatedAt.ToShortDateString()</td>
+            <td>
+                <a asp-page="/items/edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm">Edit</a>
+                <a asp-page="/items/delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Delete</a>
+            </td> 
         </tr>
     }
     </tbody>

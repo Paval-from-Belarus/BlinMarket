@@ -1,0 +1,23 @@
+@page
+@model BlinMarket.Pages.Items.Create
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Create Item";
+}
+
+<h1>Create New Item</h1>
+
+<form method="post">
+    <div class="form-group">
+        <label asp-for="Item.Name"></label>
+        <input asp-for="Item.Name" class="form-control" />
+        <span asp-validation-for="Item.Name" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label asp-for="Item.Description"></label>
+        <textarea asp-for="Item.Description" class="form-control"></textarea>
+        <span asp-validation-for="Item.Description" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Create</button>
+</form>
